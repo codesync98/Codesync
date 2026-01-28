@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anosha Ansari | Professional Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #8b7bff;
+            --secondary-color: #4fd1ff;
+            --bg-dark: #0a0c16;
+            --card-bg: rgba(26, 30, 53, 0.6);
+            --text-light: #ffffff;
+            --text-muted: #cfcfcf;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            font-family: 'Playfair Display', serif;
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 12, 22, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 9%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo { font-size: 1.3rem; font-weight: 700; text-decoration: none; color: #fff; }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--primary-color); }
+
+        /* --- HERO & PROFILE ZOOM --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 9%;
+            gap: 40px;
+        }
+
+        .hero-content { flex: 1.2; }
+        .hero h1 { font-size: 2.8rem; line-height: 1.1; margin-bottom: 15px; }
+        .hero span {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-style: italic;
+        }
+
+        .hero-img { cursor: pointer; position: relative; }
+        .hero-img img {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid rgba(255, 255, 255, 0.03);
+            box-shadow: 0 0 25px rgba(139, 123, 255, 0.2);
+            transition: transform 0.4s ease;
+        }
+
+        /* Overlay Zoom Style */
+        .hero-img.zoomed img {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1.8);
+            z-index: 2000;
+            border-radius: 20px; /* Zoom hone par square-round shape */
+            width: 400px;
+            height: 400px;
+        }
+
+        .zoom-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1500;
+        }
+
+        /* --- SECTIONS --- */
+        section { padding: 80px 9%; }
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h2 { font-size: 2.2rem; margin-bottom: 5px; }
+        .section-title p { color: var(--primary-color); font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; }
+
+        /* --- ABOUT (Full Text) --- */
+        .about-container {
+            max-width: 900px;
+            margin: auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+        }
+        .about-container p { font-size: 1rem; color: var(--text-muted); margin-bottom: 20px; line-height: 1.8; }
+
+        /* --- PROJECTS --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 1000px;
+            margin: auto;
+        }
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.4s;
+        }
+        .project-card:hover { transform: translateY(-10px); border-color: var(--primary-color); }
+        .project-card img { width: 100%; height: 220px; object-fit: cover; }
+        .project-info { padding: 15px; text-align: center; }
+
+        /* --- SKILLS (22 SKILLS) --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            max-width: 1100px;
+            margin: auto;
+        }
+        .skill-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 10px;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .skill-item:hover { background: var(--primary-color); color: #000; font-weight: 600; }
+
+        /* --- CONTACT --- */
+        .contact-box {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .contact-box a { color: var(--secondary-color); text-decoration: none; font-size: 1.4rem; font-weight: 700; }
+
+        footer { padding: 30px; text-align: center; color: #555; font-size: 0.8rem; }
+
+        @media (max-width: 850px) {
+            .hero { flex-direction: column-reverse; text-align: center; padding-top: 100px; }
+            .hero-img.zoomed img { width: 300px; height: 300px; scale: 1.2; }
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="zoom-overlay" id="overlay"></div>
+
+<header>
+    <a href="#" class="logo">Anosha Ansari</a>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Hi, I'm <span>Anosha Ansari</span><br>Web Developer</h1>
+        <p>Expert in modern web technologies, building secure and high-performance applications.</p>
+    </div>
+    <div class="hero-img" id="profileContainer">
+        <img src="profile.jpeg" alt="Anosha Ansari" id="profilePic">
+    </div>
+</section>
+
+<section id="about">
+    <div class="section-title">
+        <p>Discovery</p>
+        <h2>About Me</h2>
+    </div>
+    <div class="about-container">
+        <p>
+            I am <b>Anosha Ansari</b>, a passionate Full Stack Web Developer with strong expertise in front-end and back-end technologies. I build modern, secure, and scalable web applications following professional company standards.
+        </p>
+        <p>
+            With hands-on experience in <b>Authentication Systems</b>, <b>Admin Dashboards</b>, and <b>Database Management</b>, I specialize in turning complex problems into simple, beautiful digital solutions. My focus is on writing clean, maintainable code and creating user interfaces that are both functional and visually appealing.
+        </p>
+        <p>
+            Whether it's a custom WordPress theme, a complex REST API, or a high-performance business website, I ensure every project is optimized for speed, security, and SEO.
+        </p>
+    </div>
+</section>
+
+<section id="projects">
+    <div class="section-title"><p>Work</p><h2>Latest Projects</h2></div>
+    <div class="projects-grid">
+        <div class="project-card"><img src="login.jpeg" alt="Project"><div class="project-info"><h4>Secure Login</h4><p>Security Focus</p></div></div>
+        <div class="project-card"><img src="admin.jpeg" alt="Project"><div class="project-info"><h4>Admin Dashboard</h4><p>Control Panel</p></div></div>
+        <div class="project-card"><img src="hotel.jpg" alt="Project"><div class="project-info"><h4>Custom Site</h4><p>Business</p></div></div>
+        <div class="project-card"><img src="flower.jpeg" alt="Project"><div class="project-info"><h4>Flower Shop</h4><p>E-commerce</p></div></div>
+    </div>
+</section>
+
+<section id="skills">
+    <div class="section-title"><p>Expertise</p><h2>Technical Skills</h2></div>
+    <div class="skills-grid">
+        <div class="skill-item">HTML5</div><div class="skill-item">CSS3</div><div class="skill-item">JavaScript</div>
+        <div class="skill-item">Bootstrap</div><div class="skill-item">Tailwind CSS</div><div class="skill-item">PHP</div>
+        <div class="skill-item">MySQL</div><div class="skill-item">REST APIs</div><div class="skill-item">CRUD Operations</div>
+        <div class="skill-item">WordPress</div><div class="skill-item">Custom Plugins</div><div class="skill-item">Theme Customization</div>
+        <div class="skill-item">Authentication</div><div class="skill-item">Web Security</div><div class="skill-item">Admin Panels</div>
+        <div class="skill-item">Role-Based Access</div><div class="skill-item">Git & GitHub</div><div class="skill-item">Hosting</div>
+        <div class="skill-item">SEO Friendly</div><div class="skill-item">Optimization</div><div class="skill-item">Bug Fixing</div>
+        <div class="skill-item">Maintenance</div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="contact-box">
+        <a href="mailto:anuansari9097@gmail.com">anuansari9097@gmail.com</a>
+        <p style="margin-top: 15px;">📞 0315-4458943 | Lahore, Pakistan</p>
+    </div>
+</section>
+
+<footer>© 2026 Anosha Ansari — Professional Portfolio</footer>
+
+<script>
+    // Profile Zoom Logic
+    const profile = document.getElementById('profileContainer');
+    const overlay = document.getElementById('overlay');
+
+    profile.addEventListener('click', () => {
+        profile.classList.toggle('zoomed');
+        overlay.style.display = profile.classList.contains('zoomed') ? 'block' : 'none';
+    });
+
+    overlay.addEventListener('click', () => {
+        profile.classList.remove('zoomed');
+        overlay.style.display = 'none';
+    });
+</script>
+
+</body>
+</html>
